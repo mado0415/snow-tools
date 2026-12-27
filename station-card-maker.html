@@ -5,6 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <meta content="#eef9ff" name="theme-color"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Stationカード"/>
 <meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
 <title>Station紹介カードメーカー</title>
 <style>
@@ -112,6 +114,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .profileSection .row2{gap:6px}.profileSection .filebox{margin-top:7px}
 .previewWrap .previewQuickActions{margin-top:11px}.previewQuickActions .primary{width:100%;min-height:44px}
 .previewWrap .previewSavePanel{margin-top:12px}
+.saveSafety{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px;color:var(--ink);font-size:12px;line-height:1.65;scroll-margin-top:12px}
+.saveSafety summary{cursor:pointer;font-weight:850;color:#41677a}.saveSafety p,.saveSafety ol{margin:8px 0}.saveSafety ol{padding-left:1.6em}.saveSafety .safetyActions,.storagePanel .safetyActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.safetyActions button{min-height:38px;flex:1;white-space:normal}.storageProtection{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.protectionLabel{font-size:12px;font-weight:850;color:#41677a}.protectionDetail{font-size:11px;line-height:1.6;color:var(--muted);margin-top:4px}
 .mobileDock{display:none}
 @media(max-width:840px){
  .grid{display:flex;flex-direction:column;gap:12px}
@@ -130,7 +134,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </head>
 <body>
 <main class="wrap">
-<section class="hero"><div class="kicker">STATIONHEAD / FAN-MADE TOOL <span class="version">最終更新 2026.11.16</span></div><h1>Station紹介カードメーカー</h1><p class="lead">配信のお知らせ画像を作れます。Station情報を登録して、配信内容を入力したら、色や画像を選んでPNGに保存。よく使うカードは丸ごと保存できます。</p></section>
+<section class="hero"><div class="kicker">STATIONHEAD / FAN-MADE TOOL <span class="version">最終更新 2026.12.28</span></div><h1>Station紹介カードメーカー</h1><p class="lead">配信のお知らせ画像を作れます。Station情報を登録して、配信内容を入力したら、色や画像を選んでPNGに保存。よく使うカードは丸ごと保存できます。</p></section>
+<details class="saveSafety" id="saveSafety"><summary>保存データの保護・ホーム画面追加・バックアップ</summary>
+<p>カードはこの端末・ブラウザに保存されます。長期間利用しなかった場合やブラウザのデータ消去などで、保存内容が失われることがあります。</p>
+<p id="installAdvice"><strong>iPhone・iPadでSafariをご利用の場合：</strong> ホーム画面に追加してWebアプリとして使うことをおすすめします。Safariの通常タブとは保存領域が異なるため、<strong>追加前にバックアップを書き出し、追加後に読み込んでください。</strong></p>
+<ol id="installSteps"><li>Safariの共有ボタンから「ホーム画面に追加」を選択。</li><li>「Webアプリとして開く」が表示されたらオンにして追加。</li><li>ホーム画面のアイコンから起動し、必要に応じてバックアップを復元。</li></ol>
+<p id="standaloneAdvice" hidden>ホーム画面のWebアプリとして開いています。定期的にバックアップを保存してください。</p>
+<p>どのブラウザでも保存を保証できるわけではありません。バックアップは「ファイル」やiCloud Driveなどに保管してください。</p>
+<div class="safetyActions"><button class="miniBtn" id="safetyExport" type="button">バックアップを書き出す</button><button class="miniBtn" id="safetyImport" type="button">バックアップを復元</button></div></details>
 <div class="grid">
 <section class="card editorPanel">
 
@@ -165,18 +176,18 @@ YUME" rows="3"></textarea></div><div class="hint">1行に1曲ずつ入力でき�
 <div class="templateSelectRow"><select aria-label="保存済みカード" id="templateSelect"><option value="">保存済みカードを選択</option></select><button class="miniBtn" id="loadTemplate" type="button">呼び出す</button><button class="deleteSaved" id="deleteTemplate" type="button">削除</button></div>
 <div class="templateOverwriteRow"><button class="secondary" id="overwriteTemplate" type="button">選択した保存済みカードに上書き</button></div>
 <div class="hint">上の一覧で上書き先を選び、このボタンを押すと、いま編集中の内容で置き換えます。先に「呼び出す」を押す必要はありません。保存名も上書き先の名前を維持します。</div>
-<div class="hint">保存済みカードは端末内に保存されます。端末変更時は下のバックアップを使ってください。</div>
+<div class="hint">保存済みカードはこのブラウザ内に保存されます。大切なカードはバックアップを書き出して保管してください。</div>
 <details class="bulkManage"><summary>保存済みカードをまとめて整理</summary>
 <div class="hint">削除したいカードを選択してください。現在編集中のカードには影響しません。</div>
 <div class="bulkActions"><button class="miniBtn" id="selectAllCards" type="button">すべて選択</button><button class="miniBtn" id="clearCardSelection" type="button">選択解除</button></div>
 <div class="bulkCardList" id="bulkCardList"></div>
 <div class="bulkActions"><button class="deleteSaved" id="bulkDeleteCards" type="button">選択カードを削除</button><button class="miniBtn" id="bulkRemoveAccents" type="button">選択カードのアクセント画像を外す</button></div>
-</details></div><div class="storagePanel" id="storagePanel"><div class="storageHead"><span>このツールの保存データ</span><span id="storageValue">0.00MB / 5MB</span></div><div class="storageBar"><div class="storageFill" id="storageFill"></div></div><div class="storageStatus" id="storageStatus">計測中</div><div class="storageMeta" id="storageMeta">保存済みカード 0件 / 共通化した画像 0点</div><div class="storageMeta">※5MBは一般的な目安で、正確な空き容量ではありません。</div><button class="miniBtn storageJump" id="jumpImageManage" type="button">画像一覧・整理を開く</button>
+</details></div><div class="storagePanel" id="storagePanel"><div class="storageHead"><span>このツールの保存データ</span><span id="storageValue">0.00MB / 5MB</span></div><div class="storageBar"><div class="storageFill" id="storageFill"></div></div><div class="storageStatus" id="storageStatus">計測中</div><div class="storageMeta" id="storageMeta">保存済みカード 0件 / 共通化した画像 0点</div><div class="storageMeta">※5MBは一般的な目安で、正確な空き容量ではありません。</div><div class="storageProtection"><div class="protectionLabel" id="protectionLabel" role="status">保存の保護状態を確認中</div><div class="protectionDetail" id="protectionDetail">容量不足による自動削除を防ぐための設定です。</div><div class="safetyActions"><button class="miniBtn" id="requestPersistence" type="button">保存の保護を確認・申請</button></div><div class="protectionDetail" id="backupReminder">バックアップは別途保管してください。</div><div class="safetyActions"><button class="miniBtn" id="quickBackup" type="button">バックアップを書き出す</button><button class="miniBtn" id="quickRestore" type="button">バックアップを復元</button></div></div><button class="miniBtn storageJump" id="jumpImageManage" type="button">画像一覧・整理を開く</button>
 </div></div></details><details class="uiSection profileSection" id="profileSection"><summary>Station情報</summary><p class="uiSectionHint">Station名・アイコン・基本設定</p><div class="uiSectionBody"><div class="sectionHead"><h2>Station情報</h2><small>最初に一度登録</small></div><div class="row2"><div class="field"><label for="station">Station名<span class="req">必須</span></label><input id="station" maxlength="28" placeholder="Station名を入力" type="text"/></div><div class="field"><label for="handle">@ID / 呼び名</label><input id="handle" maxlength="28" placeholder="IDまたは呼び名を入力" type="text"/></div></div><div class="filebox"><div class="field" style="margin:0"><label for="iconInput">アイコン画像</label><input accept="image/*" id="iconInput" type="file"/><div class="hint">丸く切り抜いて表示します。</div></div><div class="imagePreviewLine"><img alt="" class="iconThumb" id="iconThumb"/><button class="miniBtn hidden" id="removeIcon" type="button">アイコンを外す</button></div><div class="hidden" id="iconControls"><div class="rangeLine"><span>横位置</span><input id="iconX" max="100" min="0" type="range" value="50"/><b id="iconXVal">50</b></div><div class="rangeLine"><span>縦位置</span><input id="iconY" max="100" min="0" type="range" value="50"/><b id="iconYVal">50</b></div></div></div><button class="secondary" id="saveProfile" style="width:100%;margin-top:10px" type="button">基本情報を保存</button></div></details><details class="colorGroup backupPanel" id="backupPanel"><summary class="colorGroupTitle">設定のバックアップ・端末引き継ぎ</summary>
 <div class="hint">保存済みカード・アイコンやアクセント画像・色テーマ・タグ・保存候補・現在の編集中カードをまとめて引き継ぎます。</div>
 <div class="backupActions"><button class="secondary" id="exportBackup" type="button">バックアップを書き出す</button><label class="backupImportButton" for="importBackup">バックアップを読み込む</label></div>
 <input accept=".json,application/json" aria-label="バックアップJSONファイルを選択" id="importBackup" type="file"/>
-<div class="hint">読み込み時はこの端末の保存済みデータが置き換わります。必要なら先に書き出してください。バックアップには画像やStation情報が含まれるため、ファイルの共有先にご注意ください。</div>
+<div class="hint">読み込み時はこのブラウザの保存済みデータが置き換わります。必要なら先に書き出してください。バックアップには画像やStation情報が含まれるため、ファイルの共有先にご注意ください。</div>
 </details><div class="actions"><button class="primary" id="makePng" type="button">PNGを作る</button><button class="secondary" id="clearCard" type="button">入力内容をクリア</button></div><p class="note">入力内容と保存済みカードは、このブラウザ内に保存されます。公開・共有されることはありません。</p></section>
 <section class="card previewWrap" id="previewSection"><div class="previewHead"><h2>プレビュー</h2><small id="previewSize">1600 × 900</small></div><div class="canvasFrame"><canvas height="900" id="preview" width="1600"></canvas></div><p class="note">入力するとプレビューが更新されます。カード幅や配置は「微調整」から変更できます。</p>
 <div class="previewQuickActions"><button class="primary" id="previewMakePng" type="button">PNGを作る</button></div><div aria-label="カードの保存" class="previewSavePanel"><div class="previewSaveTitle">このカードのデータを保存</div>
@@ -238,7 +249,7 @@ function atomicStorageChanges(changes){
       try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k]);}catch(_){/* 容量制限下でも可能な限り復旧 */}
     }
     return false;
-  }finally{setTimeout(renderStorageStatus,0)}
+  }finally{setTimeout(renderStorageStatus,0);if(keys.includes(CARD_LIBRARY_KEY)||keys.includes(IMAGE_STORE_KEY))updateBackupReminder()}
 }
 function referencedImageIds(cards){
   const used=new Set();
@@ -270,7 +281,7 @@ function compactWholeCardLibrary(){
   return count;
 }
 function renderStorageStatus(){const value=$('storageValue'),fill=$('storageFill'),status=$('storageStatus'),meta=$('storageMeta');if(!value||!fill||!status||!meta)return;const LIMIT=5*1024*1024;let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(!/^fssStation/.test(k))continue;const v=localStorage.getItem(k)||'';bytes+=new Blob([k]).size+new Blob([v]).size;}const ratio=Math.min(1,bytes/LIMIT);value.textContent=`${(bytes/1024/1024).toFixed(2)}MB / 5MB`;fill.style.width=`${(ratio*100).toFixed(1)}%`;status.className='storageStatus';let msg='かなり余裕があります';if(ratio>=.8){status.classList.add('danger');msg='かなり埋まっています。不要なカード整理やバックアップ後の削除がおすすめです';}else if(ratio>=.55){status.classList.add('warn');msg='やや多めです。早めのバックアップがおすすめです';}status.textContent=msg;meta.textContent=`保存済みカード ${wholeCards().length}件 / 共通化した画像 ${Object.keys(imageStore()).length}点`}
-function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));setTimeout(renderStorageStatus,0);return true}catch(_){return false}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));setTimeout(renderStorageStatus,0);if(key===CARD_LIBRARY_KEY||key===IMAGE_STORE_KEY)updateBackupReminder();return true}catch(_){return false}}
 function libs(){const r=read(LIB_KEY,null)||read('fssStationLibrariesV14',null)||read('fssStationLibrariesV13',null)||read('fssStationLibrariesV12',null)||read('fssStationLibrariesV11',null)||read('fssStationLibrariesV10',{})||{};return{titles:Array.isArray(r.titles)?r.titles:[],times:Array.isArray(r.times)?r.times:[],focuses:Array.isArray(r.focuses)?r.focuses:[],memos:Array.isArray(r.memos)?r.memos:[],tags:Array.isArray(r.tags)?r.tags:[],themes:Array.isArray(r.themes)?r.themes:[]}}
 function saveLibs(v){write(LIB_KEY,v);renderLibraries();renderThemes()}
 function unique(arr,v){v=String(v||'').trim();return v?[v,...arr.filter(x=>x!==v)].slice(0,40):arr}
@@ -850,7 +861,7 @@ function setupWholeCardLibrary(){
     const store=imageStore();
     const next=[{name,data:compactCardData(wholeCardData(),store)},...cards.filter(c=>c.name!==name)];
     if(atomicStorageChanges({[IMAGE_STORE_KEY]:store,[CARD_LIBRARY_KEY]:next})){
-      renderWholeCards(name);renderBulkCards();renderStorageStatus();alert('カードを保存しました。');
+      renderWholeCards(name);renderBulkCards();renderStorageStatus();requestPersistenceOnSave();alert('カードを保存しました。大切なカードはバックアップも書き出して保管してください。');
     }else alert('カードを保存できませんでした。容量不足などの可能性があります。保存済みデータは変更前に戻す処理を行いました。');
   };
   $('overwriteTemplate').onclick=()=>{
@@ -865,7 +876,7 @@ function setupWholeCardLibrary(){
     if(atomicStorageChanges({[IMAGE_STORE_KEY]:store,[CARD_LIBRARY_KEY]:next})){
       $('templateName').value=name;
       renderWholeCards(name);renderBulkCards();renderStorageStatus();
-      alert(`「${name}」を上書き保存しました。`);
+      requestPersistenceOnSave();alert(`「${name}」を上書き保存しました。必要に応じてバックアップも更新してください。`);
     }else alert('上書き保存できませんでした。容量不足などの可能性があります。保存済みデータは変更前に戻す処理を行いました。');
   };
   $('loadTemplate').onclick=()=>{const name=$('templateSelect').value;if(!name){alert('呼び出すカードを選択してください。');return}const c=wholeCards().find(v=>v.name===name);if(c){loadWholeCard(c);$('templateName').value=name;}};
@@ -911,6 +922,59 @@ function checkBackup(data){
   }
   return true;
 }
+// 既存カードの保存形式は変えずに、ブラウザの永続化APIを補助的に使う。
+let persistenceRequested=false;
+function setProtectionState(state){
+  const label=$('protectionLabel'),detail=$('protectionDetail'),btn=$('requestPersistence');
+  if(!label||!detail||!btn)return;
+  const states={
+    checking:['保存の保護状態を確認中','ブラウザの保存設定を確認しています。'],
+    granted:['永続ストレージ：有効','容量不足による自動削除の対象外です。利用期間による削除や手動消去への備えとして、バックアップも保存してください。'],
+    normal:['永続ストレージ：未許可','ブラウザが許可を判断します。ホーム画面のWebアプリとして使うこともおすすめします。'],
+    unavailable:['永続ストレージ：確認できません','このブラウザでは設定の確認・申請ができません。バックアップを保存してください。'],
+    error:['永続ストレージ：確認できません','ブラウザの設定などにより確認できませんでした。バックアップを保存してください。']
+  };
+  const info=states[state]||states.error;label.textContent=info[0];detail.textContent=info[1];
+  btn.disabled=state==='checking'||state==='granted'||state==='unavailable';
+}
+async function checkPersistence(request=false){
+  const storage=navigator.storage;
+  if(!storage||typeof storage.persisted!=='function'){setProtectionState('unavailable');return}
+  setProtectionState('checking');
+  try{
+    // persist() はユーザー操作から直接呼ぶ。許可の強制や設定変更はしない。
+    const granted=request&&typeof storage.persist==='function'?await storage.persist():await storage.persisted();
+    setProtectionState(granted?'granted':typeof storage.persist==='function'?'normal':'unavailable');
+  }catch(_){setProtectionState('error')}
+}
+function requestPersistenceOnSave(){
+  if(!persistenceRequested){persistenceRequested=true;void checkPersistence(true)}
+}
+const BACKUP_MARKER_KEY='fssStationBackupCardSignatureV1';
+function savedCardsSignature(){
+  try{
+    const cards=localStorage.getItem(CARD_LIBRARY_KEY)||'',images=localStorage.getItem(IMAGE_STORE_KEY)||'';
+    return cards.length+':'+hashString(cards)+'/'+images.length+':'+hashString(images);
+  }catch(_){return null}
+}
+function updateBackupReminder(){
+  const el=$('backupReminder');if(!el)return;
+  if(!wholeCards().length){el.textContent='大切なカードを保存したら、バックアップも書き出してください。';return}
+  let exported=null;try{exported=localStorage.getItem(BACKUP_MARKER_KEY)}catch(_){}
+  const current=savedCardsSignature();
+  el.textContent=current&&current===exported?'現在のカード一覧の書き出し操作済み。ファイルが端末に保存されたことをご確認ください。':'保存済みカードのバックアップを書き出してください（未書き出し、または前回から変更があります）。';
+}
+function setupProtection(){
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  $('installAdvice').hidden=!appleMobile||standalone;$('installSteps').hidden=!appleMobile||standalone;$('standaloneAdvice').hidden=!standalone;
+  $('requestPersistence').onclick=()=>{persistenceRequested=true;void checkPersistence(true)};
+  for(const id of ['safetyExport','quickBackup'])$(id).onclick=()=>$('exportBackup').click();
+  for(const id of ['safetyImport','quickRestore'])$(id).onclick=()=>{const panel=$('backupPanel');panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'center'});$('importBackup').click()};
+  updateBackupReminder();void checkPersistence();
+  // 別タブで更新された場合も、保存済みカードのバックアップ状態を再確認する。
+  window.addEventListener('storage',e=>{if([CARD_LIBRARY_KEY,IMAGE_STORE_KEY,BACKUP_MARKER_KEY].includes(e.key)||e.key===null)updateBackupReminder()});
+}
 function setupBackup(){
   $('exportBackup').onclick=()=>{
     try{
@@ -920,6 +984,8 @@ function setupBackup(){
       const d=new Date(),stamp=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('');
       a.href=url;a.download='station-card-backup-'+stamp+'.json';document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
+      const signature=savedCardsSignature();if(signature)try{localStorage.setItem(BACKUP_MARKER_KEY,signature)}catch(_){}
+      updateBackupReminder();
     }catch(e){alert('バックアップを作れませんでした：'+e.message)}
   };
   $('importBackup').onchange=async e=>{
@@ -960,7 +1026,7 @@ $('iconInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!
 $('accentImageInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=await resizeData(f,1100,.86);setAccentFromData(data)}catch(_){alert('画像を読み込めませんでした。')}};$('removeAccent').onclick=()=>{accentData='';accentImage=null;$('accentImageInput').value='';$('accentThumb').style.display='none';$('removeAccent').classList.add('hidden');$('accentControls').classList.add('hidden');renderAccentGallery();render()};
 $('clearCard').onclick=()=>{$('title').value='';$('time').value='';$('focus').value='';$('memo').value='';selectedTags=[];accentData='';accentImage=null;$('accentImageInput').value='';$('accentThumb').style.display='none';$('removeAccent').classList.add('hidden');$('accentControls').classList.add('hidden');saveDraft();renderTags();renderAccentGallery();render()};
 $('makePng').onclick=()=>{if(!$('station').value.trim()){alert('Station名を入力してください。');return}render();const data=canvas.toDataURL('image/png');$('outputImg').src=data;$('downloadLink').href=data;$('downloadLink').download=($('station').value.trim().replace(/[\\/:*?"<>|]/g,'_')||'station')+'_station-card.png';$('outputModal').classList.add('show')};$('closeModal').onclick=()=>$('outputModal').classList.remove('show');$('saveHint').onclick=()=>alert('iPhoneでは完成画像を長押しして「写真に保存」または「“写真”に追加」を選ぶのが確実です。');
-$('previewMakePng').onclick=()=>$('makePng').click();$('dockMakePng').onclick=()=>$('makePng').click();$('gotoPreview').onclick=()=>$('previewSection').scrollIntoView({behavior:'smooth',block:'start'});setupPresetTagEditor();setupWholeCardLibrary();setupBulkManagement();setupBackup();renderLibraries();renderThemes();renderStorageStatus();applyProfile(read(PROFILE_KEY,null)||read('fssStationProfileV14',null)||read('fssStationProfileV13',null)||read('fssStationProfileV12',null)||read('fssStationProfileV11',null)||read('fssStationProfileV10',null));const d=read(DRAFT_KEY,null)||read('fssStationDraftV14',null)||read('fssStationDraftV13',null)||read('fssStationDraftV12',null)||read('fssStationDraftV11',null)||read('fssStationDraftV10',null);if(d){applyFields(d,DRAFT_FIELDS);selectedTags=Array.isArray(d.selectedTags)?d.selectedTags:[];accentPlacement=['right','side','bottom','bottomBack'].includes(d.accentPlacement)?d.accentPlacement:'bottom';if(d.accentScale!=null)$('accentScale').value=Math.max(50,Math.min(100,+d.accentScale||100));if(d.accentOpacity!=null)$('accentOpacity').value=d.accentOpacity;if(d.layoutPrefs)layoutIds.forEach(id=>{if(d.layoutPrefs[id]!=null){const inp=$(id);inp.value=Math.max(Number(inp.min),Math.min(Number(inp.max),Number(d.layoutPrefs[id])||0));}});activeThemeName=typeof d.activeThemeName==='string'?d.activeThemeName:''}setAccentPlacementUI();sync();renderLibraries();renderThemes();renderImageManageGallery();render();
+$('previewMakePng').onclick=()=>$('makePng').click();$('dockMakePng').onclick=()=>$('makePng').click();$('gotoPreview').onclick=()=>$('previewSection').scrollIntoView({behavior:'smooth',block:'start'});setupPresetTagEditor();setupWholeCardLibrary();setupBulkManagement();setupBackup();setupProtection();renderLibraries();renderThemes();renderStorageStatus();applyProfile(read(PROFILE_KEY,null)||read('fssStationProfileV14',null)||read('fssStationProfileV13',null)||read('fssStationProfileV12',null)||read('fssStationProfileV11',null)||read('fssStationProfileV10',null));const d=read(DRAFT_KEY,null)||read('fssStationDraftV14',null)||read('fssStationDraftV13',null)||read('fssStationDraftV12',null)||read('fssStationDraftV11',null)||read('fssStationDraftV10',null);if(d){applyFields(d,DRAFT_FIELDS);selectedTags=Array.isArray(d.selectedTags)?d.selectedTags:[];accentPlacement=['right','side','bottom','bottomBack'].includes(d.accentPlacement)?d.accentPlacement:'bottom';if(d.accentScale!=null)$('accentScale').value=Math.max(50,Math.min(100,+d.accentScale||100));if(d.accentOpacity!=null)$('accentOpacity').value=d.accentOpacity;if(d.layoutPrefs)layoutIds.forEach(id=>{if(d.layoutPrefs[id]!=null){const inp=$(id);inp.value=Math.max(Number(inp.min),Math.min(Number(inp.max),Number(d.layoutPrefs[id])||0));}});activeThemeName=typeof d.activeThemeName==='string'?d.activeThemeName:''}setAccentPlacementUI();sync();renderLibraries();renderThemes();renderImageManageGallery();render();
 })();
 </script>
 </body></html>
