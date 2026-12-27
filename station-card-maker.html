@@ -157,7 +157,7 @@ YUME" rows="3"></textarea></div><div class="hint">1行に1曲ずつ入力でき�
 <div class="savedArea" id="presetTagList"></div></details></div>
 <div class="colorGroup"><div class="colorGroupTitle">メンカラ × 9</div><div class="themeRow" id="memberThemes"></div></div>
 <details class="colorGroup optionalColor" open=""><summary class="colorGroupTitle">自由色を作る・保存する</summary><div class="themeRow" id="customThemes"></div><div class="customColors"><label class="colorField">背景<input id="bgColor" type="color" value="#f5fbff"/></label><label class="colorField">アクセント<input id="accentColor" type="color" value="#8fcfe9"/></label><label class="colorField">文字<input id="textColor" type="color" value="#263640"/></label></div><div class="customThemeSave"><input id="themeName" maxlength="20" placeholder="色テーマ名を入力" type="text"/><button class="saveMini" id="saveTheme" type="button">現在の色を保存</button></div><div class="hint">好きなだけ名前付きで追加できます。同じ名前なら上書きできます。</div></details>
-</div></details><details class="uiSection imageSection" id="imageSection"><summary>アクセント画像</summary><p class="uiSectionHint">アップロード・再利用・画像を見ながら整理</p><div class="uiSectionBody"><div class="filebox"><div class="field" style="margin:0"><label for="accentImageInput">アクセント画像 <span style="font-size:10px;color:#71818b;font-weight:700">任意</span></label><input accept="image/*" id="accentImageInput" type="file"/><div class="hint">画像を本文の下または右に配置できます。「背面」は文字の後ろに重ねます。画像の縦横比は維持します。</div></div><div class="imagePreviewLine"><img alt="" class="accentThumb" id="accentThumb"/><button class="miniBtn hidden" id="removeAccent" type="button">画像を外す</button></div><details class="accentLibrary" id="accentLibraryPanel"><summary>保存済みの画像から選ぶ</summary><div class="hint">保存済みカードで使用したアクセント画像を表示します。同じ画像は1つにまとめます。選ぶだけで現在のカードに反映され、保存済みカードは変更されません。</div><div class="accentGallery" id="accentGallery"></div></details><div class="hidden" id="accentControls"><div class="placementRow accentPlacementRow"><button class="active" data-accent-place="bottom" type="button">下に配置</button><button data-accent-place="side" type="button">右に配置</button><button data-accent-place="right" type="button">右背面</button><button data-accent-place="bottomBack" type="button">下背面</button></div><div class="rangeLine"><span>大きさ</span><input id="accentScale" max="100" min="50" type="range" value="100"/><b id="accentScaleVal">100</b></div><div class="rangeLine"><span>濃さ</span><input id="accentOpacity" max="100" min="25" type="range" value="100"/><b id="accentOpacityVal">100</b></div></div></div><details class="imageManage imageManagerDirect" id="imageManagePanel"><summary>保存済み画像の一覧・削除</summary><div class="hint">「未使用画像を整理」は他のカードが参照していない画像のみを削除します。古いカードの画像を共通化する操作はバックアップ取得後に実行してください。</div>
+</div></details><details class="uiSection imageSection" id="imageSection"><summary>アクセント画像</summary><p class="uiSectionHint">アップロード・再利用・画像を見ながら整理</p><div class="uiSectionBody"><div class="filebox"><div class="field" style="margin:0"><label for="accentImageInput">アクセント画像 <span style="font-size:10px;color:#71818b;font-weight:700">任意</span></label><input accept="image/*" id="accentImageInput" type="file"/><div class="hint">画像を本文の下または右に配置できます。「背面」は文字の後ろに重ねます。画像の縦横比は維持します。</div><div class="hint" id="draftAccentStatus" role="status">編集中の画像も自動保存されます。</div></div><div class="imagePreviewLine"><img alt="" class="accentThumb" id="accentThumb"/><button class="miniBtn hidden" id="removeAccent" type="button">画像を外す</button></div><details class="accentLibrary" id="accentLibraryPanel"><summary>保存済みの画像から選ぶ</summary><div class="hint">保存済みカードで使用したアクセント画像を表示します。同じ画像は1つにまとめます。選ぶだけで現在のカードに反映され、保存済みカードは変更されません。</div><div class="accentGallery" id="accentGallery"></div></details><div class="hidden" id="accentControls"><div class="placementRow accentPlacementRow"><button class="active" data-accent-place="bottom" type="button">下に配置</button><button data-accent-place="side" type="button">右に配置</button><button data-accent-place="right" type="button">右背面</button><button data-accent-place="bottomBack" type="button">下背面</button></div><div class="rangeLine"><span>大きさ</span><input id="accentScale" max="100" min="50" type="range" value="100"/><b id="accentScaleVal">100</b></div><div class="rangeLine"><span>濃さ</span><input id="accentOpacity" max="100" min="25" type="range" value="100"/><b id="accentOpacityVal">100</b></div></div></div><details class="imageManage imageManagerDirect" id="imageManagePanel"><summary>保存済み画像の一覧・削除</summary><div class="hint">「未使用画像を整理」は保存済み・編集中のカードが参照していない画像のみを削除します。古いカードの画像を共通化する操作はバックアップ取得後に実行してください。</div>
 <div class="imageManageNotice">画像を見ながら削除できます。使用中の画像を削除すると、その画像は使用中の保存済みカードすべてから外れます。操作前にバックアップをおすすめします。</div><div class="imageManageGallery" id="imageManageGallery"></div><div class="bulkActions"><button class="miniBtn" id="cleanUnusedImages" type="button">未使用画像を整理</button><button class="secondary" id="optimizeImages" type="button">画像の重複を整理</button></div>
 </details></div></details><details class="layoutSettings" id="layoutSettings"><summary>カードの大きさ・配置を微調整</summary>
 <div class="hint">基本は自動調整です。必要な項目だけ動かせます。文字や画像がカードからはみ出さない範囲に制限しています。</div>
@@ -230,6 +230,7 @@ const MEMBERS=[
 {name:'桃',bg:'#fff1f7',accent:'#ef8bb7',text:'#432b36'}
 ];
 let iconImage=null,iconData='',accentImage=null,accentData='',accentPlacement='bottom',selectedTags=[],activeThemeName='FSSブルー';
+let draftAccentRef='',persistedDraftAccentRef=null;const imageLoadVersion={icon:0,accent:0};
 function read(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(_){return fallback}}
 function imageStore(){const s=read(IMAGE_STORE_KEY,{});return s&&typeof s==='object'&&!Array.isArray(s)?s:{}}
 function hashString(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24);}return (h>>>0).toString(36)}
@@ -256,8 +257,14 @@ function referencedImageIds(cards){
   cards.forEach(c=>{const d=c&&c.data&&typeof c.data==='object'?c.data:{};if(d.iconRef)used.add(d.iconRef);if(d.accentRef)used.add(d.accentRef)});
   return used;
 }
+function referencedImagesIncludingDraft(cards){
+  const used=referencedImageIds(cards),draft=read(DRAFT_KEY,null);
+  if(draft?.accentRef)used.add(draft.accentRef);
+  if(draftAccentRef)used.add(draftAccentRef);
+  return used;
+}
 function pruneImageStore(cardsOverride){
-  const cards=cardsOverride||wholeCards(),used=referencedImageIds(cards),store=imageStore();let changed=false;
+  const cards=cardsOverride||wholeCards(),used=referencedImagesIncludingDraft(cards),store=imageStore();let changed=false;
   const missing=[...used].filter(ref=>typeof store[ref]!=='string');
   if(missing.length)throw Error('画像の参照先が見つかりません。自動削除を中止しました。');
   Object.keys(store).forEach(ref=>{if(!used.has(ref)){delete store[ref];changed=true}});
@@ -692,7 +699,8 @@ function deleteManagedAccentImage(item){
     return (d.accentRef&&store[d.accentRef]===item.data)||d.accentData===item.data;
   });
   const names=affected.map(c=>c.name||'無名のカード');
-  const explanation=names.length?`使用カード（${names.length}件）\n${names.slice(0,12).join('、')}${names.length>12?' ほか':''}\n\nこれらのカードからアクセント画像を外します。`:'保存済みカードでは現在使われていない画像です。';
+  const draft=read(DRAFT_KEY,null),draftUses=Boolean(draft?.accentRef&&store[draft.accentRef]===item.data),currentUses=accentData===item.data;
+  const explanation=(names.length?`使用カード（${names.length}件）\n${names.slice(0,12).join('、')}${names.length>12?' ほか':''}\n\nこれらのカードからアクセント画像を外します。`:'保存済みカードでは現在使われていない画像です。')+((draftUses||currentUses)?'\n編集中のカードからも画像を外します。':'');
   if(!confirm(`この画像を削除しますか？\n\n${explanation}\n\n元に戻すにはバックアップが必要です。`))return;
   const next=cards.map(c=>{
     const d=c&&c.data||{};
@@ -706,10 +714,12 @@ function deleteManagedAccentImage(item){
   for(const [ref,data] of Object.entries(nextStore)){
     if(data===item.data&&!used.has(ref))delete nextStore[ref];
   }
-  if(!atomicStorageChanges({[CARD_LIBRARY_KEY]:next,[IMAGE_STORE_KEY]:nextStore})){
+  const changes={[CARD_LIBRARY_KEY]:next,[IMAGE_STORE_KEY]:nextStore};
+  if(draftUses)changes[DRAFT_KEY]={...draft,accentRef:''};
+  if(!atomicStorageChanges(changes)){
     alert('容量不足などで保存できませんでした。変更前のデータへの復旧を試みました。');return;
   }
-  if(accentData===item.data)setAccentFromData('');
+  if(currentUses)setAccentFromData('');
   renderWholeCards();renderBulkCards();renderAccentGallery();renderImageManageGallery();renderStorageStatus();
   alert(`${affected.length}件の保存済みカードから画像を外しました。`);
 }
@@ -718,16 +728,17 @@ function renderImageManageGallery(){
   root.replaceChildren();
   const images=managedAccentImages();
   if(!images.length){const empty=document.createElement('div');empty.className='accentLibraryEmpty';empty.textContent='保存されている画像はありません。';root.appendChild(empty);return;}
-  const storedCards=wholeCards(),imageStoreData=imageStore();
+  const storedCards=wholeCards(),imageStoreData=imageStore(),savedDraft=read(DRAFT_KEY,null);
   for(const item of images){
     const iconUses=storedCards.filter(c=>{const d=c&&c.data||{};return (d.iconRef&&imageStoreData[d.iconRef]===item.data)||d.iconData===item.data;}).length;
     const tile=document.createElement('div');tile.className='imageManageTile';
     const img=document.createElement('img');img.src=item.data;img.alt='保存されている画像';img.loading='lazy';
     const info=document.createElement('div');info.className='imageManageUsage';
-    info.textContent=(item.names.length?`アクセント使用 ${item.names.length}件：${item.names.join('、')}`:'アクセントとして未使用')+(iconUses?` / アイコン使用 ${iconUses}件`:'');
+    const draftUses=accentData===item.data||Boolean(savedDraft?.accentRef&&imageStoreData[savedDraft.accentRef]===item.data);
+    info.textContent=(item.names.length?`アクセント使用 ${item.names.length}件：${item.names.join('、')}`:draftUses?'編集中のカードで使用':'アクセントとして未使用')+(item.names.length&&draftUses?' / 編集中のカードでも使用':'')+(iconUses?` / アイコン使用 ${iconUses}件`:'');
     const del=document.createElement('button');del.type='button';del.className='deleteSaved';
-    del.textContent=item.names.length?'使用カードから外す'+(iconUses?'（アイコンは残す）':'・削除'):(iconUses?'アクセントとして未使用':'この画像を削除');
-    if(!item.names.length&&iconUses)del.disabled=true;
+    del.textContent=item.names.length||draftUses?'使用カードから外す'+(iconUses?'（アイコンは残す）':'・削除'):(iconUses?'アクセントとして未使用':'この画像を削除');
+    if(!item.names.length&&!draftUses&&iconUses)del.disabled=true;
     del.onclick=()=>deleteManagedAccentImage(item);
     tile.append(img,info,del);root.appendChild(tile);
   }
@@ -770,12 +781,13 @@ function setImageFromData(kind,data){
   const thumb=$(icon?'iconThumb':'accentThumb');
   const remove=$(icon?'removeIcon':'removeAccent');
   const controls=$(icon?'iconControls':'accentControls');
-  const value=data||'';
+  const value=data||'',version=++imageLoadVersion[kind];
   if(icon){iconData=value;iconImage=null}else{accentData=value;accentImage=null}
   input.value='';thumb.style.display='none';
   remove.classList.add('hidden');controls.classList.add('hidden');
   if(!value){if(!icon)renderAccentGallery();render();return}
   loadData(value,img=>{
+    if(version!==imageLoadVersion[kind])return;
     if(icon){iconImage=img}else{accentImage=img}
     if(img){thumb.src=value;thumb.style.display='block';remove.classList.remove('hidden');controls.classList.remove('hidden')}
     if(!icon)renderAccentGallery();
@@ -783,7 +795,11 @@ function setImageFromData(kind,data){
   });
 }
 function setIconFromData(data){setImageFromData('icon',data)}
-function setAccentFromData(data){setImageFromData('accent',data)}
+function setAccentFromData(data,persist=true){
+  setImageFromData('accent',data);
+  draftAccentRef=imageRefForData(accentData);persistedDraftAccentRef=null;
+  if(persist&&!saveDraft())alert(accentData?'アクセント画像を自動保存できませんでした。保存容量やブラウザの設定を確認してください。画像は現在の画面には残っています。':'画像を外した状態を保存できませんでした。保存容量やブラウザの設定を確認してください。');
+}
 function loadWholeCard(c){
   if(!c||!c.data)return;
   const d=c.data;
@@ -796,7 +812,8 @@ function loadWholeCard(c){
   const restoredIcon=resolveStoredImage(d,'icon');
   const restoredAccent=resolveStoredImage(d,'accent');
   setIconFromData(restoredIcon);
-  setAccentFromData(restoredAccent);
+  setAccentFromData(restoredAccent,false);
+  if(!restoredAccent&&d.accentRef)draftAccentRef=d.accentRef;
   const missing=[];
   if(d.iconRef&&!restoredIcon)missing.push('アイコン');
   if(d.accentRef&&!restoredAccent)missing.push('アクセント画像');
@@ -831,9 +848,9 @@ function setupBulkManagement(){
     renderWholeCards();renderBulkCards();renderStorageStatus();alert('選択カードのアクセント画像を外しました。未使用になった画像は「未使用画像を整理」で削除できます。');
   };
   $('cleanUnusedImages').onclick=()=>{
-    const cards=wholeCards(),store=imageStore(),used=referencedImageIds(cards),unused=Object.keys(store).filter(k=>!used.has(k));
+    const cards=wholeCards(),store=imageStore(),used=referencedImagesIncludingDraft(cards),unused=Object.keys(store).filter(k=>!used.has(k));
     if(!unused.length){alert('削除できる未使用画像はありません。');return}
-    if(!confirm(`どの保存済みカードからも使われていない画像${unused.length}点を削除します。続けますか？`))return;
+    if(!confirm(`保存済み・編集中のカードで使われていない画像${unused.length}点を削除します。続けますか？`))return;
     try{if(!pruneImageStore(cards))throw Error('保存に失敗しました');renderStorageStatus();renderAccentGallery();renderImageManageGallery();alert(`${unused.length}点の未使用画像を整理しました。`)}
     catch(err){alert('画像整理を中止しました：'+err.message)}
   };
@@ -899,7 +916,7 @@ function backupPayload(){
   stored[DRAFT_KEY]={title:$('title').value,time:$('time').value,focus:$('focus').value,memo:$('memo').value,selectedTags:[...selectedTags],accentPlacement,
     accentScale:$('accentScale').value,accentOpacity:$('accentOpacity').value,bgColor:$('bgColor').value,
     accentColor:$('accentColor').value,textColor:$('textColor').value,activeThemeName,
-    layoutPrefs:collectFields(layoutIds)};
+    layoutPrefs:collectFields(layoutIds),accentRef:accentData?registerImageData(accentData,stored[IMAGE_STORE_KEY]):draftAccentRef};
   return {format:BACKUP_FORMAT,version:2,createdAt:new Date().toISOString(),stored,currentCard:wholeCardData()};
 }
 function checkBackup(data){
@@ -1009,7 +1026,18 @@ function applyTheme(t,name){$('bgColor').value=t.bg;$('accentColor').value=t.acc
 function renderThemes(){const memberRoot=$('memberThemes'),customRoot=$('customThemes'),sharedRoot=$('sharedThemes'),l=libs();sharedRoot.innerHTML='';SHARED.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='themeBtn'+(activeThemeName===t.name?' active':'');const sw=document.createElement('span');sw.className='swatch';sw.style.background=`linear-gradient(135deg, ${t.bg} 0%, ${t.bg} 42%, ${t.accent} 42%, ${t.accent} 100%)`;b.append(sw,document.createTextNode(t.name));const tags=presetTagValues(t.name);if(tags.length){const tlabel=document.createElement('span');tlabel.className='presetThemeTag';tlabel.textContent=tags.map(v=>'#'+v).join(' ');tlabel.title=tlabel.textContent;b.appendChild(tlabel)}b.onclick=()=>applyTheme(t,t.name);sharedRoot.appendChild(b)});memberRoot.innerHTML='';MEMBERS.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='themeBtn'+(activeThemeName===t.name?' active':'');const sw=document.createElement('span');sw.className='swatch';sw.style.background=t.accent;b.append(sw,document.createTextNode(t.name));b.onclick=()=>applyTheme(t,t.name);memberRoot.appendChild(b)});customRoot.innerHTML='';if(!l.themes.length){const em=document.createElement('span');em.className='hint';em.textContent='まだ自由テーマはありません';customRoot.appendChild(em)}else l.themes.forEach(t=>{const item=document.createElement('span');item.className='customThemeItem';const a=document.createElement('button');a.type='button';a.className='applyTheme';const sw=document.createElement('span');sw.className='swatch';sw.style.background=t.accent;a.append(sw,document.createTextNode(t.name));a.onclick=()=>applyTheme(t,t.name);const x=document.createElement('button');x.type='button';x.className='removeTheme';x.textContent='×';x.onclick=()=>{if(!confirm(`「${t.name}」を削除しますか？`))return;const l2=libs();l2.themes=l2.themes.filter(v=>v.name!==t.name);saveLibs(l2)};item.append(a,x);customRoot.appendChild(item)});const fb=$('fssTheme');fb.classList.toggle('active',activeThemeName==='FSSブルー');fb.querySelectorAll('.presetThemeTag').forEach(x=>x.remove());const ft=presetTagValues('FSSブルー');if(ft.length){const s=document.createElement('span');s.className='presetThemeTag';s.textContent=ft.map(x=>'#'+x).join(' ');s.title=s.textContent;fb.appendChild(s)}}
 function saveProfile(){return write(PROFILE_KEY,{station:$('station').value,handle:$('handle').value,iconX:$('iconX').value,iconY:$('iconY').value,iconData})}
 function applyProfile(p){if(!p)return;applyFields(p,['station','handle','iconX','iconY']);iconData=p.iconData||'';loadData(iconData,img=>{iconImage=img;if(iconData){$('iconThumb').src=iconData;$('iconThumb').style.display='block';$('removeIcon').classList.remove('hidden');$('iconControls').classList.remove('hidden')}sync();renderThemes();render()})}
-function saveDraft(){write(DRAFT_KEY,{title:$('title').value,time:$('time').value,focus:$('focus').value,memo:$('memo').value,selectedTags,accentPlacement,accentScale:$('accentScale').value,accentOpacity:$('accentOpacity').value,bgColor:$('bgColor').value,accentColor:$('accentColor').value,textColor:$('textColor').value,activeThemeName,layoutPrefs:collectFields(layoutIds)})}
+function saveDraft(){
+  const draft={title:$('title').value,time:$('time').value,focus:$('focus').value,memo:$('memo').value,selectedTags,accentPlacement,accentScale:$('accentScale').value,accentOpacity:$('accentOpacity').value,bgColor:$('bgColor').value,accentColor:$('accentColor').value,textColor:$('textColor').value,activeThemeName,layoutPrefs:collectFields(layoutIds),accentRef:draftAccentRef};
+  let ok;
+  if(accentData&&persistedDraftAccentRef!==draftAccentRef){
+    const store=imageStore();
+    if(store[draftAccentRef]===accentData)ok=write(DRAFT_KEY,draft);
+    else{store[draftAccentRef]=accentData;ok=atomicStorageChanges({[IMAGE_STORE_KEY]:store,[DRAFT_KEY]:draft});}
+    if(ok)persistedDraftAccentRef=draftAccentRef;
+  }else ok=write(DRAFT_KEY,draft);
+  const status=$('draftAccentStatus');if(status)status.textContent=!ok?'編集中の内容を自動保存できませんでした。保存容量やブラウザの設定をご確認ください。':accentData?'アクセント画像を含む編集中の内容を保存しました。':draftAccentRef?'保存していた画像が見つかりません。画像を選び直すかバックアップをご確認ください。':'編集中の画像も自動保存されます。';
+  return ok;
+}
 const layoutIds=['layoutWidth','layoutHeight','layoutX','layoutY','layoutGap','layoutImageX','layoutImageY'];
 function sync(){$('iconXVal').textContent=$('iconX').value;$('iconYVal').textContent=$('iconY').value;$('accentScaleVal').textContent=$('accentScale').value;$('accentOpacityVal').textContent=$('accentOpacity').value;layoutIds.forEach(id=>$(id+'Val').textContent=$(id).value)}
 function addCandidate(kind,inputId){const v=$(inputId).value.trim();if(!v){alert('保存する内容を入力してください。');return}const l=libs();l[kind]=unique(l[kind],v);saveLibs(l);const s=$(kind+'Select');if(s)s.value=v}
@@ -1023,10 +1051,10 @@ $('imageManagePanel').addEventListener('toggle',()=>{if($('imageManagePanel').op
 $('jumpImageManage').onclick=()=>{const section=$('imageSection'),panel=$('imageManagePanel');section.open=true;panel.open=true;renderImageManageGallery();panel.scrollIntoView({behavior:'smooth',block:'start'});};
 $('saveProfile').onclick=()=>{if(!$('station').value.trim()){alert('Station名を入力してください。');return}alert(saveProfile()?'基本情報を保存しました。':'保存できませんでした。')};
 $('iconInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{iconData=await resizeData(f);loadData(iconData,img=>{iconImage=img;$('iconThumb').src=iconData;$('iconThumb').style.display='block';$('removeIcon').classList.remove('hidden');$('iconControls').classList.remove('hidden');render()})}catch(_){alert('アイコン画像を読み込めませんでした。')}};$('removeIcon').onclick=()=>{iconData='';iconImage=null;$('iconInput').value='';$('iconThumb').style.display='none';$('removeIcon').classList.add('hidden');$('iconControls').classList.add('hidden');render()};
-$('accentImageInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=await resizeData(f,1100,.86);setAccentFromData(data)}catch(_){alert('画像を読み込めませんでした。')}};$('removeAccent').onclick=()=>{accentData='';accentImage=null;$('accentImageInput').value='';$('accentThumb').style.display='none';$('removeAccent').classList.add('hidden');$('accentControls').classList.add('hidden');renderAccentGallery();render()};
-$('clearCard').onclick=()=>{$('title').value='';$('time').value='';$('focus').value='';$('memo').value='';selectedTags=[];accentData='';accentImage=null;$('accentImageInput').value='';$('accentThumb').style.display='none';$('removeAccent').classList.add('hidden');$('accentControls').classList.add('hidden');saveDraft();renderTags();renderAccentGallery();render()};
+$('accentImageInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=await resizeData(f,1100,.86);setAccentFromData(data)}catch(_){alert('画像を読み込めませんでした。')}};$('removeAccent').onclick=()=>setAccentFromData('');
+$('clearCard').onclick=()=>{$('title').value='';$('time').value='';$('focus').value='';$('memo').value='';selectedTags=[];setAccentFromData('');renderTags();renderAccentGallery();render()};
 $('makePng').onclick=()=>{if(!$('station').value.trim()){alert('Station名を入力してください。');return}render();const data=canvas.toDataURL('image/png');$('outputImg').src=data;$('downloadLink').href=data;$('downloadLink').download=($('station').value.trim().replace(/[\\/:*?"<>|]/g,'_')||'station')+'_station-card.png';$('outputModal').classList.add('show')};$('closeModal').onclick=()=>$('outputModal').classList.remove('show');$('saveHint').onclick=()=>alert('iPhoneでは完成画像を長押しして「写真に保存」または「“写真”に追加」を選ぶのが確実です。');
-$('previewMakePng').onclick=()=>$('makePng').click();$('dockMakePng').onclick=()=>$('makePng').click();$('gotoPreview').onclick=()=>$('previewSection').scrollIntoView({behavior:'smooth',block:'start'});setupPresetTagEditor();setupWholeCardLibrary();setupBulkManagement();setupBackup();setupProtection();renderLibraries();renderThemes();renderStorageStatus();applyProfile(read(PROFILE_KEY,null)||read('fssStationProfileV14',null)||read('fssStationProfileV13',null)||read('fssStationProfileV12',null)||read('fssStationProfileV11',null)||read('fssStationProfileV10',null));const d=read(DRAFT_KEY,null)||read('fssStationDraftV14',null)||read('fssStationDraftV13',null)||read('fssStationDraftV12',null)||read('fssStationDraftV11',null)||read('fssStationDraftV10',null);if(d){applyFields(d,DRAFT_FIELDS);selectedTags=Array.isArray(d.selectedTags)?d.selectedTags:[];accentPlacement=['right','side','bottom','bottomBack'].includes(d.accentPlacement)?d.accentPlacement:'bottom';if(d.accentScale!=null)$('accentScale').value=Math.max(50,Math.min(100,+d.accentScale||100));if(d.accentOpacity!=null)$('accentOpacity').value=d.accentOpacity;if(d.layoutPrefs)layoutIds.forEach(id=>{if(d.layoutPrefs[id]!=null){const inp=$(id);inp.value=Math.max(Number(inp.min),Math.min(Number(inp.max),Number(d.layoutPrefs[id])||0));}});activeThemeName=typeof d.activeThemeName==='string'?d.activeThemeName:''}setAccentPlacementUI();sync();renderLibraries();renderThemes();renderImageManageGallery();render();
+$('previewMakePng').onclick=()=>$('makePng').click();$('dockMakePng').onclick=()=>$('makePng').click();$('gotoPreview').onclick=()=>$('previewSection').scrollIntoView({behavior:'smooth',block:'start'});setupPresetTagEditor();setupWholeCardLibrary();setupBulkManagement();setupBackup();setupProtection();renderLibraries();renderThemes();renderStorageStatus();applyProfile(read(PROFILE_KEY,null)||read('fssStationProfileV14',null)||read('fssStationProfileV13',null)||read('fssStationProfileV12',null)||read('fssStationProfileV11',null)||read('fssStationProfileV10',null));const d=read(DRAFT_KEY,null)||read('fssStationDraftV14',null)||read('fssStationDraftV13',null)||read('fssStationDraftV12',null)||read('fssStationDraftV11',null)||read('fssStationDraftV10',null);if(d){applyFields(d,DRAFT_FIELDS);selectedTags=Array.isArray(d.selectedTags)?d.selectedTags:[];accentPlacement=['right','side','bottom','bottomBack'].includes(d.accentPlacement)?d.accentPlacement:'bottom';if(d.accentScale!=null)$('accentScale').value=Math.max(50,Math.min(100,+d.accentScale||100));if(d.accentOpacity!=null)$('accentOpacity').value=d.accentOpacity;if(d.layoutPrefs)layoutIds.forEach(id=>{if(d.layoutPrefs[id]!=null){const inp=$(id);inp.value=Math.max(Number(inp.min),Math.min(Number(inp.max),Number(d.layoutPrefs[id])||0));}});activeThemeName=typeof d.activeThemeName==='string'?d.activeThemeName:'';const restored=resolveStoredImage(d,'accent');setAccentFromData(restored,false);if(!restored&&d.accentRef){draftAccentRef=d.accentRef;$('draftAccentStatus').textContent='保存していた画像が見つかりません。画像を選び直すかバックアップをご確認ください。';}else if(restored){persistedDraftAccentRef=d.accentRef||null;$('draftAccentStatus').textContent='保存していたアクセント画像を復元しました。';}}setAccentPlacementUI();sync();renderLibraries();renderThemes();renderImageManageGallery();render();
 })();
 </script>
 </body></html>
