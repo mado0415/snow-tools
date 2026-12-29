@@ -903,9 +903,34 @@
         includeEvidence = N('input');
         includeEvidence.type = 'checkbox';
         includeEvidence.checked = false;
+        // Draw the indicator ourselves so Stationhead's dark theme cannot recolor it.
+        // Keep a native checkbox for label activation, keyboard and accessibility.
+        const checkWrap = N('span');
+        checkWrap.style = 'position:relative;display:block;width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;';
         includeEvidence.style =
-          'appearance:auto;-webkit-appearance:checkbox;display:block;width:20px;height:20px;' +
-          'flex:0 0 20px;margin:2px 0 0;accent-color:#277da6;';
+          'position:absolute!important;inset:0!important;display:block!important;' +
+          'width:20px!important;height:20px!important;margin:0!important;' +
+          'opacity:0!important;z-index:1;cursor:pointer;';
+        const checkMark = N('span');
+        checkMark.setAttribute('aria-hidden', 'true');
+        checkMark.style =
+          'position:absolute;inset:0;display:grid;place-items:center;' +
+          'box-sizing:border-box;border:1.5px solid #93a6b2;border-radius:5px;' +
+          'background:#fff;color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;' +
+          'pointer-events:none;';
+        const renderCheck = () => {
+          checkMark.style.backgroundColor = includeEvidence.checked ? '#3289bd' : '#fff';
+          checkMark.style.borderColor = includeEvidence.checked ? '#3289bd' : '#93a6b2';
+          checkMark.textContent = includeEvidence.checked ? '✓' : '';
+        };
+        includeEvidence.addEventListener('change', renderCheck);
+        includeEvidence.addEventListener('focus', () => {
+          checkMark.style.outline = '2px solid #3289bd';
+          checkMark.style.outlineOffset = '2px';
+        });
+        includeEvidence.addEventListener('blur', () => { checkMark.style.outline = 'none'; });
+        checkWrap.append(includeEvidence, checkMark);
+        renderCheck();
         const appendText = N('div');
         const appendTitle = N('div');
         appendTitle.style = 'font-size:15px;font-weight:800;line-height:1.5;';
@@ -915,7 +940,7 @@
         appendDetail.textContent = evidence.startDate + '〜' + evidence.endDate + '（' +
           evidence.days + '日分）の最新実績を、選んだ申請理由に追記します。';
         appendText.append(appendTitle, appendDetail);
-        appendLabel.append(includeEvidence, appendText);
+        appendLabel.append(checkWrap, appendText);
         box.append(appendLabel);
       }
 
