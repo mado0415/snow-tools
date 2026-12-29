@@ -336,9 +336,13 @@
         o.style =
           'position:fixed;' +
           'inset:0;' +
+          'height:100vh;height:100dvh;' +
+          'box-sizing:border-box;overflow:hidden;' +
           'z-index:2147483647;' +
           'background:#0009;' +
           'display:grid;' +
+          'grid-template-columns:minmax(0,1fr);' +
+          'grid-template-rows:minmax(0,1fr);' +
           'place-items:center;' +
           'padding:18px;' +
           'font-family:-apple-system,BlinkMacSystemFont,sans-serif';
@@ -346,6 +350,9 @@
         o.innerHTML =
           '<div style="' +
           'width:min(420px,100%);' +
+          'min-width:0;min-height:0;max-height:100%;' +
+          'box-sizing:border-box;overflow-y:auto;overflow-x:hidden;' +
+          '-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;' +
           'background:#fff;' +
           'color:#22313a;' +
           'padding:18px;' +
