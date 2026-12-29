@@ -339,7 +339,11 @@
               '申請状況を把握するため、最後に一報フォームへのご協力をお願いします。' +
             '</p>' +
             '<div style="display:grid;gap:8px">' +
-              '<button id="sr" style="' +
+              '<a id="sr" target="_blank" rel="noopener noreferrer" style="' +
+                'display:block;' +
+                'text-align:center;' +
+                'text-decoration:none;' +
+                'box-sizing:border-box;' +
                 'padding:13px;' +
                 'border:1px solid #9ccfe5;' +
                 'border-radius:10px;' +
@@ -349,7 +353,10 @@
                 'font-weight:800' +
               '">' +
                 '✅ 申請したことを報告する' +
-              '</button>' +
+              '</a>' +
+              '<p style="margin:0 0 4px;text-align:center;font-size:11px;line-height:1.5;color:#6f7d86">' +
+                '別タブで開かない場合は、リンクを長押しして新規タブで開いてください。' +
+              '</p>' +
               '<button id="sx" style="padding:12px;border:0;border-radius:10px;font-size:15px">' +
                 '𝕏 申請したことをシェアする' +
               '</button>' +
@@ -366,13 +373,7 @@
 
           D.getElementById(
             'sr'
-          ).onclick = () => {
-            window.open(
-              STATIC.reportUrl,
-              '_blank',
-              'noopener'
-            );
-          };
+          ).href = STATIC.reportUrl;
 
           D.getElementById(
             'sx'
