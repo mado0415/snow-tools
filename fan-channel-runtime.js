@@ -181,6 +181,38 @@
     });
   }
 
+  // Fetch only the public aggregate English statement. Never send user ID/email.
+  const EVIDENCE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxi_1bzXgck_a8J-f00snK5yLLkgGb1P-mzf4kumui0klXzuWnntmy-lQNADTPFdLCf9g/exec';
+  function loadEvidence() {
+    return new Promise(resolve => {
+      const callbackName = '__smfcEvidence' + Date.now() + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      let timer;
+      let done = false;
+      const finish = value => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+        script.remove();
+        resolve(value);
+      };
+      window[callbackName] = p => {
+        const valid = p && p.ok === true && p.period === 'all' &&
+          /^\d{4}-\d{2}-\d{2}$/.test(p.startDate) && /^\d{4}-\d{2}-\d{2}$/.test(p.endDate) &&
+          Number.isInteger(p.days) && p.days > 0 && typeof p.text === 'string' &&
+          p.text.trim().length > 0 && p.text.length <= 12000;
+        finish(valid ? {text:p.text.trim(),startDate:p.startDate,endDate:p.endDate,days:p.days} : null);
+      };
+      script.onerror = () => finish(null);
+      timer = setTimeout(() => finish(null), 8000);
+      script.src = EVIDENCE_ENDPOINT + '?mode=fan-channel-evidence&callback=' +
+        encodeURIComponent(callbackName) + '&v=' + Date.now();
+      try { (document.head || document.documentElement).appendChild(script); }
+      catch (_) { finish(null); }
+    });
+  }
+
   window.SMFC_RUN =
     async function SMFC_RUN(user) {
       const D = document;
@@ -207,6 +239,7 @@
         return;
       }
 
+      const evidencePromise = CUSTOM ? Promise.resolve(null) : loadEvidence().catch(() => null);
       let stationConfig;
 
       try {
@@ -223,8 +256,15 @@
       const STATIONS =
         stationConfig.stations;
 
-      const REASONS =
-        STATIC.reasons;
+      const evidence = await evidencePromise;
+      const reasonField = D.querySelector('textarea');
+      const fieldLimit = reasonField && reasonField.maxLength;
+      const evidenceUsable = evidence && (!(fieldLimit >= 0) || evidence.text.length <= fieldLimit);
+      const REASONS = evidenceUsable ? [{
+        label: '全期間の配信実績を伝えたい（おすすめ）',
+        description: evidence.startDate + '〜' + evidence.endDate + '（' + evidence.days + '日分）の配信実績。共同モニタリングから自動生成された最新の英文をそのまま入力します。',
+        text: evidence.text
+      }, ...STATIC.reasons] : STATIC.reasons;
 
       const COLOR =
         STATIC.color;
@@ -828,6 +868,7 @@
         '</b>' +
         '<p style="font-size:13px;line-height:1.6;margin:8px 0 12px;color:#6f7d86">' +
           '一番近いものを選んでください。選んだ内容に合わせた英文が申請フォームへ入力されます。' +
+          (evidenceUsable ? '' : '<br>最新の配信実績を利用できないため、従来の申請理由を表示しています。') +
         '</p>' +
         '<div style="font-size:13px;line-height:1.7;margin:0 0 12px;padding:9px 10px;border-radius:10px;background:#f5fbff">' +
           '🎨 <b>カラー設定も忘れずに</b><br>' +
