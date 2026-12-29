@@ -260,11 +260,8 @@
       const reasonField = D.querySelector('textarea');
       const fieldLimit = reasonField && reasonField.maxLength;
       const evidenceUsable = evidence && (!(fieldLimit >= 0) || evidence.text.length <= fieldLimit);
-      const REASONS = evidenceUsable ? [{
-        label: '全期間の配信実績を伝えたい（おすすめ）',
-        description: evidence.startDate + '〜' + evidence.endDate + '（' + evidence.days + '日分）の配信実績。共同モニタリングから自動生成された最新の英文をそのまま入力します。',
-        text: evidence.text
-      }, ...STATIC.reasons] : STATIC.reasons;
+      const REASONS = STATIC.reasons;
+      const fitsReason = text => !(fieldLimit >= 0) || text.length <= fieldLimit;
 
       const COLOR =
         STATIC.color;
@@ -895,6 +892,33 @@
       const box =
         overlay.firstChild;
 
+      // This choice applies to the three standard reasons only; custom text is untouched.
+      let includeEvidence = null;
+      if (evidenceUsable) {
+        const appendLabel = N('label');
+        appendLabel.style =
+          'display:flex;align-items:flex-start;gap:10px;padding:12px;' +
+          'margin:10px 0;border:1px solid #cfe5ef;border-radius:12px;' +
+          'background:#f5fbff;color:#22313a;cursor:pointer;';
+        includeEvidence = N('input');
+        includeEvidence.type = 'checkbox';
+        includeEvidence.checked = false;
+        includeEvidence.style =
+          'appearance:auto;-webkit-appearance:checkbox;display:block;width:20px;height:20px;' +
+          'flex:0 0 20px;margin:2px 0 0;accent-color:#277da6;';
+        const appendText = N('div');
+        const appendTitle = N('div');
+        appendTitle.style = 'font-size:15px;font-weight:800;line-height:1.5;';
+        appendTitle.textContent = '全期間の配信実績も追加する';
+        const appendDetail = N('div');
+        appendDetail.style = 'margin-top:4px;font-size:12px;line-height:1.6;color:#6f7d86;';
+        appendDetail.textContent = evidence.startDate + '〜' + evidence.endDate + '（' +
+          evidence.days + '日分）の最新実績を、選んだ申請理由に追記します。';
+        appendText.append(appendTitle, appendDetail);
+        appendLabel.append(includeEvidence, appendText);
+        box.append(appendLabel);
+      }
+
       REASONS.forEach(
         (r, i) => {
           const button =
@@ -945,9 +969,16 @@
 
           button.onclick =
             () => {
+              const text = includeEvidence && includeEvidence.checked
+                ? r.text + '\n\n' + evidence.text
+                : r.text;
+              if (!fitsReason(text)) {
+                alert('申請理由欄の文字数上限を超えています。配信実績の追加を外すか、配信実績のみを選んでください。');
+                return;
+              }
               overlay.remove();
 
-              fill(r.text);
+              fill(text);
             };
 
           box.append(
@@ -955,6 +986,27 @@
           );
         }
       );
+
+      if (evidenceUsable) {
+        const only = N('button');
+        only.type = 'button';
+        only.style =
+          'display:block;width:100%;margin:12px 0;padding:14px 15px;' +
+          'border:1px solid #cfe5ef;border-radius:13px;background:#f8fcff;' +
+          'text-align:left;color:#22313a;font-family:-apple-system,BlinkMacSystemFont,sans-serif;';
+        const onlyTitle = N('div');
+        onlyTitle.style = 'font-size:15px;font-weight:800;line-height:1.45;';
+        onlyTitle.textContent = '配信実績のみで申請する';
+        const onlyDetail = N('div');
+        onlyDetail.style = 'font-size:12px;line-height:1.6;margin-top:6px;color:#6f7d86;';
+        onlyDetail.textContent = '共同モニタリングから自動生成された全期間の英文だけを入力します。';
+        only.append(onlyTitle, onlyDetail);
+        only.onclick = () => {
+          overlay.remove();
+          fill(evidence.text);
+        };
+        box.append(only);
+      }
 
       const cancel =
         N('button');
