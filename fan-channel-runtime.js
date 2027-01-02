@@ -239,6 +239,21 @@
         return;
       }
 
+      // Detect translated form labels before fetching any data or filling fields.
+      // Do not use the browser/device language: a Japanese device can use the English form.
+      const translatedPlaceholders = Array.from(
+        D.querySelectorAll('input[placeholder],textarea[placeholder]'),
+        e => e.placeholder || ''
+      ).some(p => /駅長|セレナ|リアーナ|スウィフティー|アーミー/.test(p));
+      const translatedHeading = Array.from(
+        D.querySelectorAll('h1,h2'),
+        e => (e.textContent || '').replace(/\s+/g, '')
+      ).some(t => /あなたのファンダムをリクエスト|ファンダムチャンネルリクエスト/.test(t));
+      if (translatedPlaceholders || translatedHeading) {
+        alert('Stationheadの申請ページが日本語に翻訳されています。自動入力するには、ブラウザの翻訳を解除して英語表示に戻し、ページを再読み込みしてから申請ツールを実行してください。');
+        return;
+      }
+
       const evidencePromise = CUSTOM ? Promise.resolve(null) : loadEvidence().catch(() => null);
       let stationConfig;
 
